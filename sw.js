@@ -1,5 +1,5 @@
 /* Spider Clock service worker — installable + offline. Root scope. */
-var CACHE = "spider-clock-v3";
+var CACHE = "spider-clock-v2";
 var CORE = [
   "./",
   "./index.html",
