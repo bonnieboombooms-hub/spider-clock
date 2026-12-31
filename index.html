@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="manifest" href="assets/manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><meta name="theme-color" content="#14342a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spider Clock">
+<link rel="icon" href="data:,">
 <title>Spider Clock</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3806,7 +3806,7 @@ function certificateHTML(data){
     +'.foot{text-align:center;font-size:13px;color:#5c6f60;margin-top:24px;font-weight:600;line-height:1.6}'
     +'.printnote{font-size:13px;color:#5c6f60;margin-top:14px;text-align:center}'
     +'@media print{.printnote,.links{display:none}body{background:#fff;padding:0}}'
-    +'</style></head><body><div class="card">'
+    +'</style><link rel="manifest" href="assets/manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"></head><body><div class="card">'
     +'<div class="band"><div class="kick">Poppy Claws · Spider Clock</div>'
     +'<h1>'+esc(data.name||"The Spider Demon of the Clock")+'</h1>'
     +'<div class="sub">Winner certificate · London to Bujumbura</div></div>'
@@ -3829,7 +3829,10 @@ function certificateHTML(data){
     +'<p class="foot">Won '+esc(fc.day)+' · '+esc(fc.time)+'<br>'
     +'Play the game at spiderclock.com · Poppy Claws at poppyclaws.com</p>'
     +'<p class="printnote">To print: use your browser’s Print command (Ctrl/Cmd + P) — one clean sheet. The links above stay tappable in this file.</p>'
-    +'</div></div><script>(function(){var dp=null;var b=document.createElement('button');b.textContent='Install app';b.setAttribute('aria-label','Install app');b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9999;display:none;padding:10px 16px;border-radius:999px;border:0;background:#14342a;color:#f6efdc;font:700 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';document.body.appendChild(b);window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.style.display='block'});b.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;b.style.display='none'})});if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}})();</script></body></html>';
+    /* escaped on purpose: an unescaped closing body/html pair here is the
+       first one in the file, so the fresh-package install-script injector
+       lands inside this string and its script close kills the main script */
+    +'</div></div><\/body><\/html>';
   return doc;
 }
 function downloadCertificateHTML(){
@@ -5365,5 +5368,6 @@ if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimatio
 else boot();
 })();
 </script>
+<script>(function(){var dp=null;var b=document.createElement('button');b.textContent='Install app';b.setAttribute('aria-label','Install app');b.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9999;display:none;padding:10px 16px;border-radius:999px;border:0;background:#14342a;color:#f6efdc;font:700 14px system-ui;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';document.body.appendChild(b);window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.style.display='block'});b.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;b.style.display='none'})});if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}})();</script>
 </body>
 </html>
